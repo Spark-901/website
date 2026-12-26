@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react"
 import { FundingForm } from "@/components/funding-form"
 import { FundingTiersPicker } from "@/components/funding-tiers-picker"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -19,16 +19,17 @@ function readAmountFromUrl(): number | null {
   return Number.isFinite(amount) && amount >= 5 ? amount : null
 }
 
+// The URL amount is only read on the client; later picks are tracked in state.
+const subscribeToNothing = () => () => {}
+
 export function ProjectFundingPanel({
   project,
   fundingTiersLabel,
   variant,
 }: ProjectFundingPanelProps) {
-  const [selectedAmount, setSelectedAmount] = useState<number | null>(null)
-
-  useEffect(() => {
-    setSelectedAmount(readAmountFromUrl())
-  }, [])
+  const urlAmount = useSyncExternalStore(subscribeToNothing, readAmountFromUrl, () => null)
+  const [pickedAmount, setSelectedAmount] = useState<number | null>(null)
+  const selectedAmount = pickedAmount ?? urlAmount
 
   const selectAmount = useCallback((amount: number) => {
     setSelectedAmount(amount)
