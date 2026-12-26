@@ -49,8 +49,8 @@ export function AboutClient() {
                 organizing. We believe the best technology comes from understanding the communities it serves.
               </p>
               <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-                Our area code, 901, isn't just a number—it's our identity. We're proud to be building technology that
-                honors Memphis's legacy of community power while serving organizations worldwide.
+                Our area code, 901, isn&apos;t just a number—it&apos;s our identity. We&apos;re proud to be building technology that
+                honors Memphis&apos;s legacy of community power while serving organizations worldwide.
               </p>
             </div>
             <div className="relative">
@@ -119,7 +119,7 @@ export function AboutClient() {
             Join the movement
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Whether you fund a tool, contribute code, or spread the word—there's a place for you in the Spark901
+            Whether you fund a tool, contribute code, or spread the word—there&apos;s a place for you in the Spark901
             community.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

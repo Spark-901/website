@@ -297,7 +297,7 @@ export function buildForGood() {
             Questions about how we operate?
           </h2>
           <p className="mt-4 text-muted-foreground">
-            We're happy to share more details about our finances, processes, or anything else.
+            We&apos;re happy to share more details about our finances, processes, or anything else.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button asChild size="lg" className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90">

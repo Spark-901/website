@@ -6,6 +6,7 @@
  * Requires a GITHUB_TOKEN for higher rate limits.
  */
 
+import { z } from "zod";
 import { createLogger } from "@/lib/logger";
 
 const log = createLogger({ service: "spark901-web" }).child({
@@ -28,6 +29,28 @@ export interface GitHubIssue {
   closedAt: string;
 }
 
+const commitResponseSchema = z.array(
+  z.object({
+    sha: z.string(),
+    html_url: z.string(),
+    commit: z.object({
+      message: z.string(),
+      author: z.object({ name: z.string(), date: z.string() }),
+    }),
+  }),
+);
+
+const issueResponseSchema = z.array(
+  z.object({
+    id: z.number(),
+    number: z.number(),
+    title: z.string(),
+    html_url: z.string(),
+    closed_at: z.string(),
+    pull_request: z.unknown().optional(),
+  }),
+);
+
 /**
  * Extracts owner and repo from a GitHub URL (e.g. https://github.com/spark901/volunteer-scheduler)
  */
@@ -38,7 +61,7 @@ function parseGitHubUrl(url: string) {
       owner: parts[parts.length - 2],
       repo: parts[parts.length - 1],
     };
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -72,8 +95,8 @@ export async function fetchRecentCommits(githubUrl: string, limit = 5): Promise<
       return [];
     }
 
-    const data = await response.json();
-    return data.map((item: any) => ({
+    const data = commitResponseSchema.parse(await response.json());
+    return data.map((item) => ({
       sha: item.sha.substring(0, 7),
       message: item.commit.message.split("\n")[0],
       author: item.commit.author.name,
@@ -116,11 +139,11 @@ export async function fetchRecentResolvedIssues(githubUrl: string, limit = 5): P
       return [];
     }
 
-    const data = await response.json();
+    const data = issueResponseSchema.parse(await response.json());
     // Filter out pull requests as they are returned in the issues API
     return data
-      .filter((item: any) => !item.pull_request)
-      .map((item: any) => ({
+      .filter((item) => !item.pull_request)
+      .map((item) => ({
         id: item.id,
         number: item.number,
         title: item.title,
