@@ -17,6 +17,7 @@ export function Header() {
 
   const navItems = [
     { href: "/", label: t("home") },
+    { href: "/tools", label: t("freeTools") },
     { href: "/fund", label: t("fundATool") },
     ...(isFeatureEnabled("CIVIC_ARCHIVE")
       ? [{ href: "/civic-archive", label: t("civicArchive") }]

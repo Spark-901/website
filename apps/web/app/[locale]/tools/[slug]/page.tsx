@@ -3,8 +3,10 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
 import { Button } from "@/components/ui/button"
+import { FreeToolPage } from "@/components/free-tool-page"
 import { JsonLd } from "@/components/json-ld"
 import { locales } from "@/i18n/config"
+import { freeTools, getFreeTool } from "@/lib/free-tools"
 import { getToolPage, getToolPageProject, toolPages } from "@/lib/tool-pages"
 import {
   breadcrumbJsonLd,
@@ -14,7 +16,8 @@ import {
 } from "@/lib/seo"
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => toolPages.map((t) => ({ locale, slug: t.slug })))
+  const slugs = [...toolPages.map((t) => t.slug), ...freeTools.map((t) => t.slug)]
+  return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })))
 }
 
 interface ToolPageProps {
@@ -24,6 +27,18 @@ interface ToolPageProps {
 export async function generateMetadata({ params }: ToolPageProps): Promise<Metadata> {
   const { slug, locale: raw } = await params
   const locale = isLocale(raw) ? raw : "en"
+  // Finished, self-funded tools have their own page layout.
+  const freeTool = getFreeTool(slug)
+  if (freeTool) {
+    return createPageMetadata({
+      locale,
+      path: `/tools/${freeTool.slug}`,
+      title: freeTool.seoTitle,
+      description: freeTool.seoDescription,
+      keywords: freeTool.keywords,
+    })
+  }
+
   const page = getToolPage(slug)
   if (!page) return { title: "Not Found" }
 
@@ -40,6 +55,9 @@ export default async function ToolLandingPage({ params }: ToolPageProps) {
   const { slug, locale: raw } = await params
   const locale = isLocale(raw) ? raw : "en"
   setRequestLocale(locale)
+
+  const freeTool = getFreeTool(slug)
+  if (freeTool) return <FreeToolPage tool={freeTool} locale={locale} />
 
   const page = getToolPage(slug)
   const project = getToolPageProject(slug)
@@ -64,7 +82,7 @@ export default async function ToolLandingPage({ params }: ToolPageProps) {
           breadcrumbJsonLd(
             [
               { name: "Home", path: "/" },
-              { name: "Tools", path: "/fund" },
+              { name: "Tools", path: "/tools" },
               { name: project.name, path: `/tools/${page.slug}` },
             ],
             locale,
