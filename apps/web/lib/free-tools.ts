@@ -26,7 +26,8 @@ export interface FreeTool {
   intro: string
   /** Month the first version was finished, e.g. "December 2026". */
   builtIn: string
-  video: {
+  /** Optional demo video. Leave out until a real recording exists. */
+  video?: {
     /** Path under /public. */
     src: string
     poster: string
@@ -36,7 +37,13 @@ export interface FreeTool {
   }
   features: string[]
   howItWorks: string[]
+  /** Heading over the `privacy` list, e.g. "Your donor data stays with you". */
+  privacyHeading: string
   privacy: string[]
+  /** What self-hosting actually takes for this tool. Shown above the deploy button. */
+  selfHostNote: string
+  /** Folder Vercel must build from, when the app is not at the repository root. */
+  deployRootDirectory?: string
   /** Shown in a highlighted box; things the tool does NOT do or claim. */
   notice: string
   /**
@@ -54,6 +61,9 @@ export function vercelDeployUrl(tool: FreeTool): string {
     "project-name": tool.slug,
     "repository-name": tool.slug,
   })
+  if (tool.deployRootDirectory) {
+    params.set("root-directory", tool.deployRootDirectory)
+  }
   return `https://vercel.com/new/clone?${params.toString()}`
 }
 
@@ -114,6 +124,9 @@ export const freeTools: FreeTool[] = [
       "Review the letters on screen and check the total against your own records.",
       "Print them, or choose Save as PDF. Each donor starts on a new page.",
     ],
+    privacyHeading: "Your donor data stays with you",
+    selfHostNote:
+      "One click gives your organization its own copy, on your own hosting account and your own web address. Nothing to configure: no database, no passwords.",
     privacy: [
       "Everything happens inside your browser tab. Your spreadsheet is never uploaded.",
       "The page is built so the browser itself blocks it from sending data anywhere.",
@@ -122,7 +135,7 @@ export const freeTools: FreeTool[] = [
     ],
     notice:
       "The default letter wording is a starting point only. Donor Letters does not give legal or tax advice and makes no claim that its letters meet IRS or state requirements. Have your own accountant or attorney confirm the wording before you send anything.",
-    sourcePublished: false,
+    sourcePublished: true,
     githubUrl: "https://github.com/Spark-901/donor-letters",
     faqs: [
       FREE_FAQ,
@@ -141,6 +154,76 @@ export const freeTools: FreeTool[] = [
       {
         q: "Does it replace our accountant?",
         a: "No. It saves the typing. Your own advisor still needs to confirm the letter wording for your organization.",
+      },
+      TAX_FAQ,
+    ],
+  },
+  {
+    slug: "nonprofit-starter",
+    name: "Nonprofit Starter",
+    tagline: "A donation website your organization owns, with the common mistakes blocked before launch.",
+    category: "Website",
+    seoTitle: "Free Nonprofit Donation Website Starter (Next.js + Stripe)",
+    seoDescription:
+      "Nonprofit Starter is a free, open-source donation website: Stripe donations, four languages, and built-in checks that stop a site going live with placeholder text or unset tax wording. Self-funded by Spark901 in Memphis, TN.",
+    keywords: [
+      "free nonprofit website template",
+      "open source donation website",
+      "nonprofit Next.js Stripe starter",
+      "free nonprofit software",
+    ],
+    h1: "Nonprofit Starter: a donation website your organization owns",
+    intro:
+      "This is the code behind spark901.com with everything Spark901-specific taken out. You fill in one settings file with your name, colors, mission and tax status, connect your own Stripe account, and you have a donation site on your own hosting account and web address.",
+    builtIn: "December 2026",
+    features: [
+      "One-time and monthly donations through your own Stripe account",
+      "English, Spanish, Japanese and Chinese pages included",
+      "Light and dark themes in your colors, with a generated logo, favicon and share image",
+      "One settings file for your name, mission, contact details, campaigns and funding figures",
+      "Tax status is a required setting, and donations stay switched off until you set it",
+      "A strict launch check that fails while placeholder text or placeholder legal pages remain",
+      "Spam protection on public forms with Cloudflare Turnstile",
+      "Automated checks for missing translations and made-up testimonials",
+    ],
+    howItWorks: [
+      "Deploy your own copy to your hosting account.",
+      "Fill in the settings file: who you are, your colors, your tax status.",
+      "Add your Stripe and Turnstile keys in your hosting account's settings, never in the code.",
+      "Replace the placeholder privacy, terms and cookie pages with your own.",
+      "Turn on the strict launch check and go live once it passes.",
+    ],
+    privacyHeading: "You own the site and the data",
+    privacy: [
+      "The site runs on your hosting account, under your web address.",
+      "Donations go straight to your own Stripe account. Spark901 is never in the money flow.",
+      "Card details are entered on Stripe's checkout page, not on your site.",
+      "Donor names and emails are not written to the site's logs.",
+    ],
+    notice:
+      "Nonprofit Starter does not give legal or tax advice. The tax wording, privacy policy, terms and cookie pages are placeholders, and your own attorney or accountant needs to supply or confirm the real text. The Spanish, Japanese and Chinese text has not yet been reviewed by native speakers.",
+    selfHostNote:
+      "One click copies the code to your own hosting account. Unlike our browser-only tools, this one needs setup afterward: a Stripe account, your settings file, and your own legal pages. The README walks through it.",
+    deployRootDirectory: "apps/web",
+    sourcePublished: true,
+    githubUrl: "https://github.com/Spark-901/nonprofit-starter",
+    faqs: [
+      FREE_FAQ,
+      {
+        q: "What do we need before we start?",
+        a: "A GitHub account, a hosting account such as Vercel, and a Stripe account for donations. You also need your own privacy policy and terms, and a clear answer on whether gifts to you are tax-deductible.",
+      },
+      {
+        q: "Does Spark901 take a cut of donations?",
+        a: "No. Donations go from your donor to your Stripe account. Stripe charges its own processing fees. Spark901 is not involved and charges nothing.",
+      },
+      {
+        q: "Why does it refuse to go live with the default settings?",
+        a: "On purpose. A donation page with the wrong tax wording or placeholder legal pages can cause real harm, so the strict launch check stops the build until those are filled in.",
+      },
+      {
+        q: "We are not technical. Can you set it up for us?",
+        a: "Yes. Managed setup is the one paid service: we deploy it for you, put it on your domain and keep it updated. Email us and we will scope it with you.",
       },
       TAX_FAQ,
     ],

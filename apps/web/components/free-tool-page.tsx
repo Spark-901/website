@@ -28,15 +28,19 @@ export function FreeToolPage({ tool, locale }: FreeToolPageProps) {
     ...(tool.sourcePublished ? { codeRepository: tool.githubUrl } : {}),
   }
 
-  const videoJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: `${tool.name} demo`,
-    description: tool.video.summary,
-    contentUrl: absoluteUrl(tool.video.src),
-    thumbnailUrl: absoluteUrl(tool.video.poster),
-    duration: `PT${tool.video.durationSeconds}S`,
-  }
+  const videoJsonLd = tool.video
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: `${tool.name} demo`,
+          description: tool.video.summary,
+          contentUrl: absoluteUrl(tool.video.src),
+          thumbnailUrl: absoluteUrl(tool.video.poster),
+          duration: `PT${tool.video.durationSeconds}S`,
+        },
+      ]
+    : []
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -53,7 +57,7 @@ export function FreeToolPage({ tool, locale }: FreeToolPageProps) {
       <JsonLd
         data={[
           softwareJsonLd,
-          videoJsonLd,
+          ...videoJsonLd,
           faqJsonLd,
           breadcrumbJsonLd(
             [
@@ -86,6 +90,7 @@ export function FreeToolPage({ tool, locale }: FreeToolPageProps) {
 
       <p className="mt-4 text-lg text-muted-foreground">{tool.intro}</p>
 
+      {tool.video ? (
       <section className="mt-8" aria-labelledby="demo-heading">
         <h2 id="demo-heading" className="text-2xl font-semibold">
           Watch it work
@@ -104,6 +109,7 @@ export function FreeToolPage({ tool, locale }: FreeToolPageProps) {
           {tool.video.summary} The video has on-screen captions and no sound.
         </p>
       </section>
+      ) : null}
 
       <section className="mt-10 rounded-lg border border-border bg-muted/40 p-5">
         <h2 className="text-xl font-semibold">We paid for this one ourselves</h2>
@@ -134,7 +140,7 @@ export function FreeToolPage({ tool, locale }: FreeToolPageProps) {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-semibold">Your donor data stays with you</h2>
+        <h2 className="text-2xl font-semibold">{tool.privacyHeading}</h2>
         <ul className="mt-3 list-disc space-y-2 pl-6">
           {tool.privacy.map((point) => (
             <li key={point}>{point}</li>
@@ -153,10 +159,7 @@ export function FreeToolPage({ tool, locale }: FreeToolPageProps) {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="rounded-lg border border-border p-5">
             <h3 className="font-semibold">Host it yourself (free)</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              One click gives your organization its own copy, on your own hosting account and your
-              own web address. Nothing to configure: no database, no passwords.
-            </p>
+            <p className="mt-2 text-sm text-muted-foreground">{tool.selfHostNote}</p>
             {tool.sourcePublished ? (
               <div className="mt-4 flex flex-wrap gap-3">
                 <Button asChild>

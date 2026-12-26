@@ -80,7 +80,9 @@ export default async function ToolsIndexPage({ params }: ToolsIndexProps) {
               <p className="mt-2 text-muted-foreground">{tool.tagline}</p>
               <div className="mt-4">
                 <Button asChild>
-                  <Link href={`/tools/${tool.slug}`}>Watch the demo</Link>
+                  <Link href={`/tools/${tool.slug}`}>
+                    {tool.video ? "Watch the demo" : "See what it does"}
+                  </Link>
                 </Button>
               </div>
             </li>
@@ -108,20 +110,21 @@ export default async function ToolsIndexPage({ params }: ToolsIndexProps) {
         <ol className="mt-4 list-decimal space-y-3 pl-6">
           <li>
             <strong>Click the deploy button</strong> on a tool&apos;s page and sign in to Vercel, a
-            web hosting company. Its free plan is enough for these tools.
+            web hosting company. Check its plans for the one that fits your organization.
           </li>
           <li>
             <strong>Vercel makes your own copy</strong> of the code in an account you control,
-            builds it, and gives you a web address. This takes about two minutes.
+            builds it, and gives you a web address.
           </li>
           <li>
             <strong>Add your own domain</strong> if you like, such as letters.yourorg.org.
           </li>
         </ol>
         <p className="mt-4 text-muted-foreground">
-          There are no passwords to manage and no database to back up. Each tool ships with its
-          security settings already in place, so the copy you host is locked down the same way ours
-          is.
+          Browser-only tools such as Donor Letters have no passwords to manage and no database to
+          back up, and ship with their security settings already in place. Nonprofit Starter takes
+          more setup after the click, because it needs your own Stripe account, settings and legal
+          pages. Each tool&apos;s page says what it needs.
         </p>
       </section>
 
