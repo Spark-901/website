@@ -132,6 +132,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   name={project.name}
                   category={project.category}
                   label={`Cover for ${project.name}: ${project.tagline}`}
+                  coverImage={project.coverImage}
                 />
                 <Badge
                   className={`absolute right-4 top-4 ${

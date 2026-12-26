@@ -16,9 +16,12 @@ import {
   ExternalLink,
 } from "lucide-react"
 import { Github } from "@/components/ui/brand-icons"
+import { brand } from "@/lib/brand"
+import { SiteImage } from "@/components/site-image"
 
 export function TransparencyClient() {
   const t = useTranslations("transparency")
+  const tImages = useTranslations("images")
 
   const fundAllocation = [
     { label: t("development"), percentage: 60, icon: Code2 },
@@ -65,6 +68,12 @@ export function TransparencyClient() {
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
             We believe in radical transparency. See exactly how your funding makes an impact.
           </p>
+          <SiteImage
+            name="header-transparency"
+            alt={tImages("headerTransparency")}
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="mx-auto mt-10 h-auto w-full max-w-3xl rounded-xl shadow-lg"
+          />
         </div>
       </section>
 
@@ -203,7 +212,7 @@ export function TransparencyClient() {
                 </li>
               </ul>
               <Button asChild className="mt-8 gap-2 bg-transparent" variant="outline">
-                <a href="https://github.com/spark901" target="_blank" rel="noopener noreferrer">
+                <a href={brand.github} target="_blank" rel="noopener noreferrer">
                   <Github className="h-4 w-4" aria-hidden="true" />
                   View Our GitHub
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />

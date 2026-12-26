@@ -136,7 +136,7 @@ export const freeTools: FreeTool[] = [
     notice:
       "The default letter wording is a starting point only. Donor Letters does not give legal or tax advice and makes no claim that its letters meet IRS or state requirements. Have your own accountant or attorney confirm the wording before you send anything.",
     sourcePublished: true,
-    githubUrl: "https://github.com/Spark-901/donor-letters",
+    githubUrl: `${brand.github}/donor-letters`,
     faqs: [
       FREE_FAQ,
       {
@@ -206,7 +206,7 @@ export const freeTools: FreeTool[] = [
       "One click copies the code to your own hosting account. Unlike our browser-only tools, this one needs setup afterward: a Stripe account, your settings file, and your own legal pages. The README walks through it.",
     deployRootDirectory: "apps/web",
     sourcePublished: true,
-    githubUrl: "https://github.com/Spark-901/nonprofit-starter",
+    githubUrl: `${brand.github}/nonprofit-starter`,
     faqs: [
       FREE_FAQ,
       {

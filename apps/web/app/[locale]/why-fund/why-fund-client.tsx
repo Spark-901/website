@@ -5,10 +5,12 @@ import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowRight, AlertTriangle, Lightbulb, TrendingUp, DollarSign, Users, Repeat } from "lucide-react"
+import { SiteImage } from "@/components/site-image"
 import { MemphisNonprofitHubStats } from "@/components/memphis-nonprofit-hub-stats"
 
 export function WhyFundClient() {
   const t = useTranslations("whyFund")
+  const tImages = useTranslations("images")
 
   return (
     <div className="flex flex-col">
@@ -65,10 +67,11 @@ export function WhyFundClient() {
               </ul>
             </div>
             <div className="relative">
-              <img
-                src="/frustrated-nonprofit-worker-at-computer-with-old-s.jpg"
-                alt="Nonprofit worker struggling with outdated technology"
-                className="rounded-xl shadow-lg"
+              <SiteImage
+                name="why-before"
+                alt={tImages("whyBefore")}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full rounded-xl shadow-lg"
               />
             </div>
           </div>
@@ -80,10 +83,11 @@ export function WhyFundClient() {
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div className="order-2 lg:order-1">
-              <img
-                src="/modern-nonprofit-technology-dashboard-clean-design.jpg"
-                alt="Modern nonprofit technology dashboard"
-                className="rounded-xl shadow-lg"
+              <SiteImage
+                name="why-after"
+                alt={tImages("whyAfter")}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full rounded-xl shadow-lg"
               />
             </div>
             <div className="order-1 lg:order-2">
