@@ -6,9 +6,11 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Code2, Heart, Users, MapPin, Sparkles } from "lucide-react"
 import { VolunteerSignupForm } from "@/components/volunteer-signup-form"
 import { MemphisNonprofitHubStats } from "@/components/memphis-nonprofit-hub-stats"
+import { SiteImage } from "@/components/site-image"
 
 export function VolunteerClient() {
   const t = useTranslations("volunteer")
+  const tImages = useTranslations("images")
 
   const benefits = [
     {
@@ -50,6 +52,12 @@ export function VolunteerClient() {
           <p className="mt-6 text-pretty text-lg text-muted-foreground sm:text-xl">
             {t("hero.description")}
           </p>
+          <SiteImage
+            name="header-volunteer"
+            alt={tImages("headerVolunteer")}
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="mx-auto mt-10 h-auto w-full max-w-3xl rounded-xl shadow-lg"
+          />
         </div>
       </section>
 

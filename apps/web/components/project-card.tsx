@@ -25,7 +25,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card className="group flex flex-col overflow-hidden transition-all hover:shadow-lg">
       <div className="relative overflow-hidden bg-muted transition-transform duration-300 group-hover:scale-[1.02]">
-        <ProjectCover name={project.name} category={project.category} />
+        <ProjectCover name={project.name} category={project.category} coverImage={project.coverImage} />
         <Badge
           className={`absolute right-3 top-3 ${
             isFunded ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground"

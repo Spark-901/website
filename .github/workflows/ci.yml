@@ -86,3 +86,47 @@ jobs:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
           SPARK901_TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
       - run: npm run --workspace=web validate:brand
+
+  # Needs no install and no secrets: plain Node over the checked-out source. It
+  # still runs when `npm ci` cannot (a missing GitHub Packages token took every
+  # other job down from 2026-10-10), so broken links cannot ride in behind a
+  # broken install. Add to branch protection for `main` and `develop`.
+  validate-link-integrity:
+    name: "validate: every link and download points at something real"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gate proves itself red on each known bug
+        run: node --test "apps/web/scripts/*.test.mjs"
+      - name: Source check (public files vs middleware, asset paths, civic PDFs, GitHub links)
+        run: node apps/web/scripts/validate-link-integrity.mjs
+
+  # Builds the site, starts it, and requests every link a visitor can reach.
+  # This is the check that catches a broken download whatever the cause.
+  served-links:
+    name: "build + crawl: every page, file and outbound link resolves"
+    runs-on: ubuntu-latest
+    env:
+      # Same token as the other install jobs need (see PR #23). Read-only
+      # packages PAT stored as the WTC_PACKAGES_READ_TOKEN repo secret.
+      NODE_AUTH_TOKEN: ${{ secrets.WTC_PACKAGES_READ_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run --workspace=web build
+        env:
+          STRIPE_SECRET_KEY: sk_test_dummy
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+          SPARK901_TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+          # Every feature-flagged page is on in production. Build them here too,
+          # or the crawl never reaches the civic-archive downloads.
+          NEXT_PUBLIC_ENABLE_CIVIC_ARCHIVE: "true"
+          NEXT_PUBLIC_ENABLE_ASK_THE_ARCHIVE: "true"
+      - run: npm run --workspace=web validate:links:served -- --external

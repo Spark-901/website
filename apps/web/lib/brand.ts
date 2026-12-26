@@ -6,7 +6,8 @@ export const brand = {
   location: "Memphis, Tennessee",
   email: "hello@spark901.com",
   siteUrl: "https://spark901.com",
-  github: "https://github.com/spark901",
+  /** Org is `Spark-901` (hyphen). `github.com/spark901` does not exist and 404s. */
+  github: "https://github.com/Spark-901",
   twitter: "https://twitter.com/spark901",
   linkedin: "https://linkedin.com/company/spark901",
   /** Brand amber used in the spark mark / app icon (keep in sync with CSS `--brand`) */
