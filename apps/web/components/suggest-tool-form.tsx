@@ -77,7 +77,7 @@ export function SuggestToolForm() {
       setTurnstileToken(null);
       setTurnstileKey((k) => k + 1);
       form.reset();
-    } catch (error) {
+    } catch {
       setTurnstileToken(null);
       setTurnstileKey((k) => k + 1);
       toast({

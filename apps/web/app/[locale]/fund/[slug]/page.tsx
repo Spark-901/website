@@ -2,7 +2,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { GENERAL_FUND_SLUG, getProjectBySlug, projects } from "@/lib/projects"
@@ -132,6 +132,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   name={project.name}
                   category={project.category}
                   label={`Cover for ${project.name}: ${project.tagline}`}
+                  coverImage={project.coverImage}
                 />
                 <Badge
                   className={`absolute right-4 top-4 ${

@@ -7,26 +7,42 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import {
   ArrowRight,
-  Code,
-  Users,
   TrendingUp,
   Building2,
   Heart,
-  Layers,
   Shield,
   CheckCircle2,
-  MessageSquareHeart,
 } from "lucide-react"
 import { brand } from "@/lib/brand"
 import { SparkLogo } from "@/components/spark-logo"
+import { SiteImage } from "@/components/site-image"
 
 export default function HomePage() {
   const t = useTranslations("home")
+  const tImages = useTranslations("images")
 
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 to-background px-4 py-20 sm:px-6 sm:py-32 lg:px-8">
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-primary/5 to-background px-4 pb-56 pt-20 sm:px-6 sm:pb-72 sm:pt-32 lg:px-8">
+        {/* Decorative skyline. Light theme shows hero-light, dark theme hero-dark; extra bottom padding gives the skyline its own space below the buttons, and the scrim covers the text area only. */}
+        <SiteImage
+          name="hero-light"
+          alt=""
+          priority
+          pictureClassName="absolute inset-0 -z-20 dark:hidden"
+          className="h-full w-full object-cover object-bottom"
+        />
+        <SiteImage
+          name="hero-dark"
+          alt=""
+          pictureClassName="absolute inset-0 -z-20 hidden dark:block"
+          className="h-full w-full object-cover object-bottom"
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/90 via-60% to-transparent"
+          aria-hidden="true"
+        />
         <div className="mx-auto max-w-4xl text-center">
           <Badge variant="secondary" className="mb-4 gap-2 bg-primary/10 text-primary hover:bg-primary/10">
             <SparkLogo variant="icon" size={14} className="rounded-sm" />
@@ -153,32 +169,38 @@ export default function HomePage() {
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             <Card className="relative border-none bg-card shadow-sm">
               <CardContent className="p-6">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-xl font-bold text-accent-foreground">
-                  1
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-xl font-bold text-accent-foreground">
+                    1
+                  </div>
+                  <SiteImage name="step-1" alt="" sizes="96px" className="h-24 w-24" />
                 </div>
                 <h3 className="mt-4 text-xl font-semibold text-foreground">{t("howItWorks.step1.title")}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{t("howItWorks.step1.description")}</p>
-                <Layers className="absolute bottom-6 right-6 h-8 w-8 text-muted-foreground/20" aria-hidden="true" />
               </CardContent>
             </Card>
             <Card className="relative border-none bg-card shadow-sm">
               <CardContent className="p-6">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-xl font-bold text-accent-foreground">
-                  2
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-xl font-bold text-accent-foreground">
+                    2
+                  </div>
+                  <SiteImage name="step-2" alt="" sizes="96px" className="h-24 w-24" />
                 </div>
                 <h3 className="mt-4 text-xl font-semibold text-foreground">{t("howItWorks.step2.title")}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{t("howItWorks.step2.description")}</p>
-                <Code className="absolute bottom-6 right-6 h-8 w-8 text-muted-foreground/20" aria-hidden="true" />
               </CardContent>
             </Card>
             <Card className="relative border-none bg-card shadow-sm">
               <CardContent className="p-6">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-xl font-bold text-accent-foreground">
-                  3
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-xl font-bold text-accent-foreground">
+                    3
+                  </div>
+                  <SiteImage name="step-3" alt="" sizes="96px" className="h-24 w-24" />
                 </div>
                 <h3 className="mt-4 text-xl font-semibold text-foreground">{t("howItWorks.step3.title")}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{t("howItWorks.step3.description")}</p>
-                <Users className="absolute bottom-6 right-6 h-8 w-8 text-muted-foreground/20" aria-hidden="true" />
               </CardContent>
             </Card>
           </div>
@@ -187,10 +209,15 @@ export default function HomePage() {
 
       <section className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="testimonials-title">
         <div className="mx-auto max-w-3xl text-center">
-          <MessageSquareHeart className="mx-auto h-10 w-10 text-accent" aria-hidden="true" />
+          <SiteImage
+            name="empty-stories"
+            alt={tImages("emptyStories")}
+            sizes="(min-width: 640px) 448px, 100vw"
+            className="mx-auto h-auto w-full max-w-md rounded-xl shadow-lg"
+          />
           <h2
             id="testimonials-title"
-            className="mt-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+            className="mt-8 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
           >
             {t("testimonials.title")}
           </h2>
@@ -207,7 +234,18 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-primary px-4 py-20 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="cta-title">
+      <section
+        className="relative isolate overflow-hidden bg-primary px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+        aria-labelledby="cta-title"
+      >
+        {/* Decorative circuit texture, tinted back toward the brand blue so the text keeps its contrast. */}
+        <SiteImage
+          name="cta-band"
+          alt=""
+          pictureClassName="absolute inset-0 -z-20"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-primary/40" aria-hidden="true" />
         <div className="mx-auto max-w-3xl text-center">
           <h2
             id="cta-title"

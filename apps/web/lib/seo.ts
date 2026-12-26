@@ -16,6 +16,7 @@ const DEFAULT_OG_ALT = `${brand.name} — ${brand.tagline}`
 export const SEO_ROUTES = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/fund", changeFrequency: "daily" as const, priority: 0.9 },
+  { path: "/tools", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/fund/general", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/why-fund", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/about", changeFrequency: "monthly" as const, priority: 0.7 },

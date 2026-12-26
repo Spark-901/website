@@ -5,6 +5,7 @@
   },
   "nav": {
     "home": "Home",
+    "freeTools": "Free Tools",
     "fundATool": "Fund a Tool",
     "generalFund": "General Fund",
     "whyFund": "Why Fund This",
@@ -430,5 +431,14 @@
     "donateCtaTitle": "This is free because people like you fund it",
     "donateCtaBody": "If this helped you understand your local government, help us summarize more meetings and bring this to more Mid-South towns.",
     "donateCtaButton": "Fund the Civic Archive"
+  },
+  "images": {
+    "aboutMemphis": "Illustration of the Memphis skyline, the Pyramid and the Hernando de Soto Bridge over the Mississippi at sunset",
+    "whyBefore": "Illustration of a person slumped at a desk buried in paper, next to an old computer showing a spreadsheet",
+    "whyAfter": "Illustration of a person relaxing with a cup of coffee beside a laptop showing clear charts",
+    "headerVolunteer": "Illustration of people working together around a table with laptops, with the Memphis bridge at dusk through the window",
+    "headerTransparency": "Illustration of a glass jar of funds with clear pipes leading to servers, a security shield, a toolbox and a group of people",
+    "headerAskArchive": "Illustration of a person at a laptop asking a question while a glowing binder lifts off a shelf of archive records",
+    "emptyStories": "Illustration of an empty stage with a spotlit microphone and three empty chairs"
   }
 }

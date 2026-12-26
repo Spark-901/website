@@ -12,7 +12,7 @@
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
     "type-check": "turbo type-check",
-    "validate": "turbo validate:i18n validate:content validate:brand"
+    "validate": "turbo validate:i18n validate:content validate:brand validate:links"
   },
   "devDependencies": {
     "turbo": "^2.9.14",
