@@ -15,7 +15,7 @@ export const config = {
     // - _next/image (image optimization files)
     // - favicon.ico (favicon file)
     // - robots.txt / sitemap.xml (metadata routes; must not get a locale prefix)
-    // - public folder
-    "/((?!api|_next/static|_next/image|favicon.ico|robots\\.txt|sitemap\\.xml|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg|.*\\.webp|manifest\\.json).*)",
+    // - public folder (images, and demo videos under /tools/<slug>/*.mp4)
+    "/((?!api|_next/static|_next/image|favicon.ico|robots\\.txt|sitemap\\.xml|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg|.*\\.webp|.*\\.mp4|manifest\\.json).*)",
   ],
 }
