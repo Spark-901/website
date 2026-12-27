@@ -20,6 +20,17 @@ Single source of truth: `apps/web/lib/brand.ts` → `memphisNonprofitHub`.
 
 UI: use the `MemphisNonprofitHubStats` component and `messages/*.json` under `memphisNonprofitHub` so EN/ES stay aligned.
 
+## Self-funded free tools (owner direction, 2026-12-25)
+
+Spark901 builds small, finished tools **on its own time and money** and gives them away. This is a core, long-term commitment and a headline message, not a footnote.
+
+- **Say it was self-funded.** Every finished tool's page states plainly that Spark901 paid for it. Catalog: `apps/web/lib/free-tools.ts`. Index page: `/tools`. Detail page: `/tools/<slug>` (`components/free-tool-page.tsx`).
+- **One-click self-hosting is the differentiator.** Each tool has a "Deploy with Vercel" button so a nonprofit can run its own copy on its own account and domain. Show the button only when `sourcePublished` is true (the GitHub repository is public); never ship a dead button.
+- **Free tool, paid help.** The tool, its page and its demo video are always free and public. Never put them behind a paywall or a sign-up. The only paid thing is optional managed setup / consulting.
+- **Free tools are not funding campaigns.** Do not add a self-funded tool to `lib/projects.ts`; that creates a `/fund/<slug>` page asking for money for something already built.
+- **Demo videos** live in `apps/web/public/tools/<slug>/` and are recorded from the tool's own repository using made-up data only (for Donor Letters: `npm run demo:record` in the `donor-letters` repo). Re-record after the tool's screen changes.
+- Copy stays honest: no tax-deduction promises, no compliance or legal-advice claims, no invented users or testimonials.
+
 ## Domain
 
 - Canonical site: **`https://spark901.com`** (not `.org`).

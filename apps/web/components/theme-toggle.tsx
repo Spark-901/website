@@ -1,22 +1,16 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Moon, Sun } from "lucide-react"
+import { useDocumentTheme } from "@/hooks/use-document-theme"
+import { useIsClient } from "@/hooks/use-is-client"
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-    const isDarkMode = document.documentElement.classList.contains("dark")
-    setIsDark(isDarkMode)
-  }, [])
+  const isDark = useDocumentTheme() === "dark"
+  const mounted = useIsClient()
 
   const toggleTheme = () => {
     const newIsDark = !isDark
-    setIsDark(newIsDark)
     document.documentElement.classList.toggle("dark", newIsDark)
     localStorage.setItem("theme", newIsDark ? "dark" : "light")
   }

@@ -7,10 +7,13 @@ import { Card, CardContent } from "@/components/ui/card"
 import { ArrowRight, Code2, Users, MapPin, Heart } from "lucide-react"
 import { SparkLogo } from "@/components/spark-logo"
 import { Github } from "@/components/ui/brand-icons"
+import { brand } from "@/lib/brand"
 import { MemphisNonprofitHubStats } from "@/components/memphis-nonprofit-hub-stats"
+import { SiteImage } from "@/components/site-image"
 
 export function AboutClient() {
   const t = useTranslations("about")
+  const tImages = useTranslations("images")
 
   return (
     <div className="flex flex-col">
@@ -46,12 +49,17 @@ export function AboutClient() {
                 organizing. We believe the best technology comes from understanding the communities it serves.
               </p>
               <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-                Our area code, 901, isn't just a number—it's our identity. We're proud to be building technology that
-                honors Memphis's legacy of community power while serving organizations worldwide.
+                Our area code, 901, isn&apos;t just a number—it&apos;s our identity. We&apos;re proud to be building technology that
+                honors Memphis&apos;s legacy of community power while serving organizations worldwide.
               </p>
             </div>
             <div className="relative">
-              <img src="/memphis-skyline-river-sunset-community.jpg" alt="Memphis skyline at sunset" className="rounded-xl shadow-lg" />
+              <SiteImage
+                name="about-memphis"
+                alt={tImages("aboutMemphis")}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full rounded-xl shadow-lg"
+              />
               <div className="absolute -bottom-4 -right-4 rounded-lg bg-accent p-4 shadow-lg">
                 <p className="text-2xl font-bold text-accent-foreground">901</p>
                 <p className="text-sm text-accent-foreground/80">Memphis Strong</p>
@@ -111,7 +119,7 @@ export function AboutClient() {
             Join the movement
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Whether you fund a tool, contribute code, or spread the word—there's a place for you in the Spark901
+            Whether you fund a tool, contribute code, or spread the word—there&apos;s a place for you in the Spark901
             community.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -122,7 +130,7 @@ export function AboutClient() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="gap-2 bg-transparent">
-              <a href="https://github.com/spark901" target="_blank" rel="noopener noreferrer">
+              <a href={brand.github} target="_blank" rel="noopener noreferrer">
                 <Github className="h-4 w-4" aria-hidden="true" />
                 View on GitHub
               </a>

@@ -5,6 +5,7 @@
   },
   "nav": {
     "home": "Inicio",
+    "freeTools": "Herramientas gratuitas",
     "fundATool": "Financia una Herramienta",
     "generalFund": "Fondo General",
     "whyFund": "Por Qué Financiar",
@@ -430,5 +431,14 @@
     "donateCtaTitle": "Esto es gratis porque personas como tú lo financian",
     "donateCtaBody": "Si esto te ayudó a entender a tu gobierno local, ayúdanos a resumir más reuniones y a llevar esto a más pueblos del Medio Sur.",
     "donateCtaButton": "Financiar el Archivo Cívico"
+  },
+  "images": {
+    "aboutMemphis": "Ilustración del horizonte de Memphis, la Pirámide y el puente Hernando de Soto sobre el Misisipi al atardecer",
+    "whyBefore": "Ilustración de una persona abatida en un escritorio cubierto de papeles, junto a una computadora antigua con una hoja de cálculo",
+    "whyAfter": "Ilustración de una persona relajada con una taza de café junto a una computadora portátil que muestra gráficos claros",
+    "headerVolunteer": "Ilustración de personas que trabajan juntas alrededor de una mesa con computadoras portátiles, con el puente de Memphis al anochecer en la ventana",
+    "headerTransparency": "Ilustración de un frasco de vidrio con fondos y tubos transparentes que llegan a servidores, un escudo de seguridad, una caja de herramientas y un grupo de personas",
+    "headerAskArchive": "Ilustración de una persona frente a una computadora portátil que hace una pregunta mientras una carpeta luminosa sale de un estante de archivos",
+    "emptyStories": "Ilustración de un escenario vacío con un micrófono iluminado y tres sillas vacías"
   }
 }
