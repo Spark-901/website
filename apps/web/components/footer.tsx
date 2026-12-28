@@ -25,7 +25,7 @@ export function Footer() {
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">{t("description")}</p>
             <div className="mt-4 flex gap-4">
               <a
-                href="https://github.com/spark901"
+                href={brand.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground transition-colors hover:text-foreground"

@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { AlertCircle, Heart, Loader2, Lock, Shield } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -41,15 +41,19 @@ export function FundingForm({
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (initialAmount == null || initialAmount < CONTRIBUTION_MIN_USD) return
-    if (CONTRIBUTION_PRESETS_USD.includes(initialAmount as (typeof CONTRIBUTION_PRESETS_USD)[number])) {
-      setAmount(initialAmount)
-      setCustomAmount("")
-    } else {
-      setCustomAmount(String(initialAmount))
+  // Re-apply a changed prefill during render (tier click), not in an effect.
+  const [appliedInitialAmount, setAppliedInitialAmount] = useState(initialAmount)
+  if (initialAmount !== appliedInitialAmount) {
+    setAppliedInitialAmount(initialAmount)
+    if (initialAmount != null && initialAmount >= CONTRIBUTION_MIN_USD) {
+      if (CONTRIBUTION_PRESETS_USD.includes(initialAmount as (typeof CONTRIBUTION_PRESETS_USD)[number])) {
+        setAmount(initialAmount)
+        setCustomAmount("")
+      } else {
+        setCustomAmount(String(initialAmount))
+      }
     }
-  }, [initialAmount])
+  }
 
   const selectedAmount = customAmount ? Number.parseInt(customAmount, 10) : amount
   const customTooLow =

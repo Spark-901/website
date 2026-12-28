@@ -1,3 +1,6 @@
+import { brand } from "./brand"
+import type { SiteImageName } from "./site-images"
+
 export interface Project {
   id: string
   slug: string
@@ -23,6 +26,8 @@ export interface Project {
   }[]
   githubUrl?: string
   imageQuery: string
+  /** Cover illustration (lib/site-images.ts). Omit to get the branded gradient cover. */
+  coverImage?: SiteImageName
   adoptingOrganizations?: {
     name: string
     logoUrl?: string
@@ -93,8 +98,8 @@ export const projects: Project[] = [
         benefits: ["All Champion benefits", "Named recognition on project materials"],
       },
     ],
-    githubUrl: "https://github.com/spark901/volunteer-scheduler",
     imageQuery: "volunteer management app dashboard modern",
+    coverImage: "cover-volunteer-scheduler",
     adoptingOrganizations: [
       {
         name: "RiseTN",
@@ -160,8 +165,8 @@ export const projects: Project[] = [
         benefits: ["All Champion benefits", "Named recognition on project materials"],
       },
     ],
-    githubUrl: "https://github.com/spark901/grant-tracker",
     imageQuery: "grant management software nonprofit dashboard",
+    coverImage: "cover-grant-tracker",
     milestones: [
       { title: "Application tracker", targetAmount: 6000, status: "pending", description: "Deadlines, statuses, documents" },
       { title: "Reporting basics", targetAmount: 14000, status: "pending", description: "Outcome reports for funders" },
@@ -215,8 +220,8 @@ export const projects: Project[] = [
         benefits: ["All Champion benefits", "Named recognition on project materials"],
       },
     ],
-    githubUrl: "https://github.com/spark901/impact-dashboard",
     imageQuery: "data analytics dashboard nonprofit impact metrics",
+    coverImage: "cover-impact-dashboard",
     milestones: [
       { title: "Core charts", targetAmount: 5000, status: "pending", description: "Essential impact visualizations" },
       { title: "Data connectors", targetAmount: 12000, status: "pending", description: "Import from common nonprofit tools" },
@@ -270,8 +275,8 @@ export const projects: Project[] = [
         benefits: ["All Champion benefits", "Named recognition on project materials"],
       },
     ],
-    githubUrl: "https://github.com/spark901/community-hub",
     imageQuery: "community platform app modern social network",
+    coverImage: "cover-community-hub",
     adoptingOrganizations: [
       {
         name: "Restore Corps (Freed Life)",
@@ -339,6 +344,7 @@ export const projects: Project[] = [
     ],
     githubUrl: "https://github.com/Spark-901/website",
     imageQuery: "town hall meeting government transparency records",
+    coverImage: "cover-civic-archive",
     milestones: [
       {
         title: "Collierville pilot",
@@ -412,8 +418,9 @@ export const projects: Project[] = [
         benefits: ["All Champion benefits", "Named recognition on studio materials"],
       },
     ],
-    githubUrl: "https://github.com/spark901",
+    githubUrl: brand.github,
     imageQuery: "memphis skyline community technology studio",
+    coverImage: "cover-general",
     milestones: [
       {
         title: "Hosting & security baseline",

@@ -76,7 +76,7 @@ export function GiftToolDialog({ projectTitle, projectSlug }: GiftToolDialogProp
       setTurnstileToken(null)
       setTurnstileKey((k) => k + 1)
       setIsOpen(false)
-    } catch (error) {
+    } catch {
       setTurnstileToken(null)
       setTurnstileKey((k) => k + 1)
       toast({
@@ -105,7 +105,7 @@ export function GiftToolDialog({ projectTitle, projectSlug }: GiftToolDialogProp
               Gift This Tool
             </DialogTitle>
             <DialogDescription className="pt-2">
-              Sponsor the setup, implementation, and deployment of <strong>{projectTitle}</strong> for a specific nonprofit organization. We'll handle the technical work so they can focus on their mission.
+              Sponsor the setup, implementation, and deployment of <strong>{projectTitle}</strong> for a specific nonprofit organization. We&apos;ll handle the technical work so they can focus on their mission.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">

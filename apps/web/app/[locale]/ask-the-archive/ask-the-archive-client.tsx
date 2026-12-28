@@ -7,6 +7,7 @@ import { TranscriptCaveatBanner } from "@spark901/meeting-summary-ui"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { TurnstileField } from "@/components/turnstile-field"
+import { SiteImage } from "@/components/site-image"
 import { ArrowRight, Search } from "lucide-react"
 import type { AskTheArchiveResponse } from "@/lib/civic-archive-ask"
 
@@ -21,6 +22,7 @@ type RequestState =
 
 export function AskTheArchiveClient() {
   const t = useTranslations("askTheArchive")
+  const tImages = useTranslations("images")
   const [question, setQuestion] = useState("")
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const [turnstileKey, setTurnstileKey] = useState(0)
@@ -102,6 +104,15 @@ export function AskTheArchiveClient() {
             </div>
             <TurnstileField key={turnstileKey} onTokenChange={setTurnstileToken} className="mx-auto" />
           </form>
+          {/* Shown only before the first question, so an answer is never pushed below an illustration. */}
+          {state.status === "idle" ? (
+            <SiteImage
+              name="header-ask-archive"
+              alt={tImages("headerAskArchive")}
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="mx-auto mt-10 h-auto w-full max-w-3xl rounded-xl shadow-lg"
+            />
+          ) : null}
         </div>
       </section>
 
