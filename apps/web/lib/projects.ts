@@ -1,4 +1,4 @@
-import { brand } from "./brand"
+import { brand } from "./brand.ts"
 import type { SiteImageName } from "./site-images"
 
 export interface Project {
