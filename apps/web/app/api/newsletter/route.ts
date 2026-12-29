@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
       // signup itself is NOT lost, only the notification. Still tell the
       // visitor it worked; failing their submission over a Slack outage
       // would be wrong.
-      log.warn("Newsletter signup recorded but Slack notify failed", { email })
+      log.warn("Newsletter signup recorded but Slack notify failed", { route: "/api/newsletter" })
     }
 
     return NextResponse.json({ success: true })

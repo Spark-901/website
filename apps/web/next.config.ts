@@ -9,9 +9,6 @@ import createNextIntlPlugin from "next-intl/plugin"
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts")
 
 const nextConfig: NextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   outputFileTracingRoot: "../../",
   // Local workspace packages under packages/* ship raw TypeScript source
   // (no build step, matching the wtc-shared-packages / liberty-railways

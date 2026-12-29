@@ -22,14 +22,14 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   const email = session.customer_details?.email || session.customer_email || "unknown"
   const name = session.customer_details?.name || "unknown"
 
+  // Keep donor name and email out of logs. The Slack ops notification below
+  // is the record that carries them.
   log.info("Stripe checkout.session.completed", {
     stripeEvent: "checkout.session.completed",
     sessionId: session.id,
     project,
     frequency,
     amountTotal: session.amount_total,
-    email,
-    name,
   })
 
   const projectSlug = session.metadata?.projectSlug
