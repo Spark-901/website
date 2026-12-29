@@ -1,0 +1,7 @@
+{
+  "name": "spark901",
+  "base": "http://localhost:3917",
+  "siteOrigin": "https://spark901.com",
+  "locales": ["en", "es", "ja", "zh"],
+  "defaultLocale": "en"
+}
